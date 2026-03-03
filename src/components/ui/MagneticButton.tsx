@@ -4,14 +4,6 @@ import { useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { buttonTap } from "@/lib/animations/variants";
 
-/* ============================================
-   MAGNETIC BUTTON — Premium cursor-reactive hover
-   
-   The button subtly follows the cursor within its
-   bounds, creating a "magnetic" pull effect.
-   Controlled: max 4px displacement, smooth spring.
-   ============================================ */
-
 interface MagneticButtonProps {
   children: ReactNode;
   variant?: "primary" | "secondary" | "ghost";
@@ -86,9 +78,9 @@ export default function MagneticButton({
           rel={external ? "noopener noreferrer" : undefined}
           className={combinedClassName}
         >
-          {/* Shimmer overlay for primary */}
+
           {variant === "primary" && (
-            <span className="absolute inset-0 -translate-x-full animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+            <span className="absolute inset-0 -translate-x-full animate-[shimmer_3s_ease-in-out_infinite] bg-linear-to-r from-transparent via-white/10 to-transparent" />
           )}
           <span className="relative z-10 inline-flex items-center gap-2">
             {children}
@@ -97,7 +89,7 @@ export default function MagneticButton({
       ) : (
         <button onClick={onClick} className={combinedClassName}>
           {variant === "primary" && (
-            <span className="absolute inset-0 -translate-x-full animate-[shimmer_3s_ease-in-out_infinite] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+            <span className="absolute inset-0 -translate-x-full animate-[shimmer_3s_ease-in-out_infinite] bg-linear-to-r from-transparent via-white/10 to-transparent" />
           )}
           <span className="relative z-10 inline-flex items-center gap-2">
             {children}

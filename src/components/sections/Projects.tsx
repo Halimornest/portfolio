@@ -16,15 +16,11 @@ import {
 } from "@/lib/animations/variants";
 import Image from "next/image"; 
 
-/* ============================================
-   PROJECTS SECTION — Premium card layout
-   ============================================ */
-
 const projects = [
   {
     title: "Cuanify — AI-Powered Business Dashboard",
     description:
-      "AI-powered business dashboard for UMKM featuring sales analytics, inventory tracking, POS operations, and smart forecasting in a modern, data-driven interface.",
+      "Designed and built a modern business dashboard focused on sales analytics, inventory tracking, and performance monitoring for small businesses.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://cuanify-chi.vercel.app/",
     repoUrl: "#",
@@ -34,7 +30,7 @@ const projects = [
   {
     title: "Soraimeatshop — Modern Meat E-commerce",
     description:
-      "Modern e-commerce interface for a premium meat shop featuring product catalog, category filtering, cart management, and wishlist functionality.",
+      "Built a responsive e-commerce interface with product filtering, cart state management, and wishlist functionality.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://soraimeatshop.vercel.app/",
     repoUrl: "#",
@@ -44,7 +40,7 @@ const projects = [
   {
     title: "Dior Dungeon — AI Interactive Story Engine",
     description:
-      "AI-driven interactive storytelling platform with real-time room sessions and dynamic narrative generation.",
+      "Developed an AI-driven interactive storytelling platform with real-time room sessions and dynamic narrative generation.",
     tags: ["React", "Node.js", "Tailwind CSS"],
     liveUrl: "https://gen-lang-client-0652984293.web.app/",
     repoUrl: "#",
@@ -69,7 +65,7 @@ export default function Projects() {
 
       <Container className="relative z-10">
         <StaggerReveal className="flex flex-col gap-16" staggerDelay={0.08}>
-          {/* Header */}
+
           <motion.div variants={revealUp} className="max-w-2xl">
             <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">
               Projects
@@ -87,22 +83,16 @@ export default function Projects() {
             </p>
           </motion.div>
 
-          {/* Project cards grid */}
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, i) => (
+            {projects.map((project) => (
               <motion.div key={project.title} variants={fadeInUp}>
                 <TiltCard tiltStrength={4} className="group h-full">
                   <motion.article
                     className="relative flex h-full flex-col gap-5 rounded-2xl border border-border/50 bg-bg-surface/60 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-accent/25 overflow-hidden"
                     whileHover={cardHover}
                   >
-                    {/* Top accent gradient bar */}
                     <div className={`absolute top-0 left-0 right-0 h-px bg-linear-to-r ${project.accent} opacity-0 transition-opacity duration-500 group-hover:opacity-100`} />
-
-                    {/* Hover glow */}
                     <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-accent/2 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-
-                    {/* Placeholder image with gradient overlay */}
                     <div className="relative aspect-video w-full overflow-hidden rounded-xl">
                       {project.image && (
                         <Image
@@ -114,7 +104,6 @@ export default function Projects() {
                         />
                       )}
 
-                      {/* Optional overlay biar tetap aesthetic */}
                       <div className={`absolute inset-0 bg-linear-to-br ${project.accent} opacity-20`} />
                     </div>
 

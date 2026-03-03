@@ -1,7 +1,3 @@
-/* ============================================
-   SHARED TYPESCRIPT TYPES
-   ============================================ */
-
 export interface NavLink {
   label: string;
   href: string;

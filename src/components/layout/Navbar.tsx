@@ -45,7 +45,7 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      {/* Bottom accent glow when scrolled */}
+
       <div
         className={`absolute bottom-0 left-0 right-0 h-px transition-opacity duration-500 ${
           scrolled ? "opacity-100" : "opacity-0"
@@ -59,7 +59,7 @@ export default function Navbar() {
 
       <Container>
         <nav className="flex h-16 items-center justify-between sm:h-20">
-          {/* Logo */}
+
           <motion.a
             href="#home"
             className="group relative text-lg font-bold tracking-tight text-text-primary transition-colors hover:text-accent"
@@ -68,11 +68,10 @@ export default function Navbar() {
           >
             {siteConfig.name.split(" ")[0]}
             <span className="text-accent">.</span>
-            {/* Subtle glow on hover */}
+
             <span className="absolute -inset-2 -z-10 rounded-lg bg-accent/0 transition-colors duration-300 group-hover:bg-accent/5" />
           </motion.a>
 
-          {/* Desktop Links */}
           <div className="hidden items-center gap-1 sm:flex">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
@@ -107,7 +106,6 @@ export default function Navbar() {
             </motion.a>
           </div>
 
-          {/* Mobile Menu Toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             className="flex h-10 w-10 items-center justify-center rounded-lg text-text-secondary hover:bg-bg-surface-light sm:hidden"
@@ -138,7 +136,6 @@ export default function Navbar() {
         </nav>
       </Container>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div

@@ -10,26 +10,9 @@ interface CharRevealProps {
   delay?: number;
   as?: "h1" | "h2" | "h3" | "h4" | "p" | "span";
   speed?: "fast" | "normal" | "slow";
-  /** If true, animates on mount. If false, animates on viewport entry. */
   animate?: boolean;
 }
 
-/**
- * Character-level text reveal animation.
- *
- * Each character slides up from behind a mask with staggered timing,
- * creating a premium cinematic typography entrance.
- *
- * Architecture:
- *   - Text split into individual characters
- *   - Each char wrapped in overflow-hidden span (mask)
- *   - Inner motion.span animates y from 100% → 0%
- *   - Stagger creates a cascading wave effect
- *   - Spaces rendered as non-breaking spaces to preserve layout
- *
- * Compared to TextReveal (word-level), this is more dramatic
- * and best suited for short headings or hero text.
- */
 export default function CharReveal({
   children,
   className = "",

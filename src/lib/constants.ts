@@ -1,9 +1,5 @@
-/* ============================================
-   SITE CONFIGURATION & CONSTANTS
-   ============================================ */
-
 export const siteConfig = {
-  name: "Halim Ornest Asriandy Putra", // Replace with your name
+  name: "Halim Ornest Asriandy Putra", 
   title: "Process Engineer → Web Developer",
   tagline: "Engineering mindset. Modern web execution.",
   description:

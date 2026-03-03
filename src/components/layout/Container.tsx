@@ -1,7 +1,3 @@
-/* ============================================
-   CONTAINER — Responsive max-width wrapper
-   ============================================ */
-
 interface ContainerProps {
   children: React.ReactNode;
   className?: string;

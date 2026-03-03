@@ -3,14 +3,6 @@
 import { motion, useScroll, useSpring } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-/**
- * Minimal, elegant scroll progress indicator.
- * A thin accent-colored line at the very top of the viewport
- * that fills left-to-right as the user scrolls.
- *
- * Uses spring physics for organic, non-linear response.
- * Hidden when prefers-reduced-motion is enabled.
- */
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {

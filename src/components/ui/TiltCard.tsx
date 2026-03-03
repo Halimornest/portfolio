@@ -3,13 +3,6 @@
 import { useRef, type ReactNode, type MouseEvent } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
-/* ============================================
-   TILT CARD — Subtle 3D perspective on hover
-   
-   Creates a premium depth feel. Max tilt: 6deg.
-   Uses spring physics. Resets smoothly on leave.
-   ============================================ */
-
 interface TiltCardProps {
   children: ReactNode;
   className?: string;
@@ -64,7 +57,6 @@ export default function TiltCard({
       className={`relative ${className}`}
     >
       {children}
-      {/* Glare overlay */}
       {glare && (
         <motion.div
           className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"

@@ -3,20 +3,13 @@
 import { motion } from "framer-motion";
 import { viewportConfig } from "@/lib/animations/variants";
 
-/* ============================================
-   TEXT REVEAL — Premium character/word animation
-   
-   Splits text and animates each word with stagger.
-   Uses clip-path mask for a "reveal from below" effect.
-   ============================================ */
-
 interface TextRevealProps {
   children: string;
   className?: string;
   delay?: number;
   as?: "h1" | "h2" | "h3" | "p" | "span";
   staggerSpeed?: number;
-  animate?: boolean; // false = whileInView, true = on mount
+  animate?: boolean;
 }
 
 export default function TextReveal({

@@ -6,10 +6,6 @@ import SectionDivider from "@/components/ui/SectionDivider";
 import { siteConfig } from "@/lib/constants";
 import { revealUp, viewportConfig } from "@/lib/animations/variants";
 
-/* ============================================
-   FOOTER — Premium minimal with depth
-   ============================================ */
-
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 

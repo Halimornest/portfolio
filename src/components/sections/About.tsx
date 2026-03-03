@@ -10,10 +10,6 @@ import Parallax from "@/components/ui/Parallax";
 import TiltCard from "@/components/ui/TiltCard";
 import { fadeInUp, revealUp, viewportConfig } from "@/lib/animations/variants";
 
-/* ============================================
-   ABOUT SECTION — Premium with depth layers
-   ============================================ */
-
 const skills = [
   { label: "React / Next.js", icon: "⚛", level: "" },
   { label: "TypeScript", icon: "TS", level: "" },
@@ -26,7 +22,7 @@ const skills = [
 export default function About() {
   return (
     <CinematicSection id="about" className="relative py-28 sm:py-36 overflow-hidden">
-      {/* Background depth layers */}
+
       <GradientOrb
         className="-right-50 top-[20%]"
         size={500}
@@ -40,7 +36,7 @@ export default function About() {
 
       <Container className="relative z-10">
         <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-20 pt-16">
-          {/* Left — Text content with stagger */}
+
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -91,7 +87,6 @@ export default function About() {
             </motion.p>
           </motion.div>
 
-          {/* Right — Skills grid with tilt cards */}
           <Parallax speed={0.06} className="pt-4">
             <StaggerReveal className="grid grid-cols-2 gap-3" staggerDelay={0.06}>
               {skills.map((skill) => (

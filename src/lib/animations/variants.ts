@@ -1,23 +1,8 @@
 import type { Variants, Transition } from "framer-motion";
 
-/* ============================================
-   ANIMATION VARIANTS — Premium Motion Library
-   
-   Naming convention:
-   - fade*      → opacity transitions
-   - slide*     → positional transitions  
-   - stagger*   → parent orchestration
-   - scale*     → size transitions
-   - float*     → infinite ambient motion
-   - reveal*    → premium entrance effects
-   - magnetic*  → cursor-reactive effects
-   - parallax*  → depth illusion
-   ============================================ */
-
-// ── Shared Timing ──────────────────────────────
 const smooth: Transition = {
   duration: 0.6,
-  ease: [0.16, 1, 0.3, 1], // custom easeOut
+  ease: [0.16, 1, 0.3, 1], 
 };
 
 const gentle: Transition = {
@@ -27,11 +12,8 @@ const gentle: Transition = {
 
 const premium: Transition = {
   duration: 1,
-  ease: [0.22, 1, 0.36, 1], // custom expo out — feels expensive
+  ease: [0.22, 1, 0.36, 1], 
 };
-
-
-// ── Fade Variants ──────────────────────────────
 
 export const fadeIn: Variants = {
   hidden: { opacity: 0 },
@@ -89,8 +71,6 @@ export const fadeInRight: Variants = {
   },
 };
 
-// ── Scale Variants ─────────────────────────────
-
 export const scaleIn: Variants = {
   hidden: {
     opacity: 0,
@@ -102,8 +82,6 @@ export const scaleIn: Variants = {
     transition: smooth,
   },
 };
-
-// ── Premium Reveal Variants ────────────────────
 
 export const revealUp: Variants = {
   hidden: {
@@ -161,8 +139,6 @@ export const revealRight: Variants = {
   },
 };
 
-// ── Line / Divider Reveal ──────────────────────
-
 export const lineExpand: Variants = {
   hidden: { scaleX: 0, opacity: 0 },
   visible: {
@@ -186,8 +162,6 @@ export const lineExpandVertical: Variants = {
     },
   },
 };
-
-// ── Stagger Containers ─────────────────────────
 
 export const staggerContainer: Variants = {
   hidden: { opacity: 0 },
@@ -222,8 +196,6 @@ export const staggerContainerPremium: Variants = {
   },
 };
 
-// ── Navbar Variant ─────────────────────────────
-
 export const navReveal: Variants = {
   hidden: {
     opacity: 0,
@@ -238,8 +210,6 @@ export const navReveal: Variants = {
     },
   },
 };
-
-// ── Hero Specific ──────────────────────────────
 
 export const heroHeadline: Variants = {
   hidden: {
@@ -296,8 +266,6 @@ export const heroImage: Variants = {
   },
 };
 
-// ── Card Hover (for project cards) ─────────────
-
 export const cardHover = {
   y: -6,
   transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
@@ -307,8 +275,6 @@ export const cardGlowHover = {
   boxShadow: "0 0 40px rgba(108,99,255,0.08), 0 8px 32px rgba(0,0,0,0.3)",
   transition: { duration: 0.35, ease: "easeOut" as const },
 };
-
-// ── Floating / Ambient ─────────────────────────
 
 export const floatSlow: Variants = {
   animate: {
@@ -364,8 +330,6 @@ export const pulseGlow: Variants = {
   },
 };
 
-// ── Gradient Orb Animation ─────────────────────
-
 export const orbFloat: Variants = {
   animate: {
     x: [0, 30, -20, 0],
@@ -379,8 +343,6 @@ export const orbFloat: Variants = {
   },
 };
 
-// ── Button Micro-interactions ──────────────────
-
 export const buttonHover = {
   scale: 1.03,
   transition: { duration: 0.2, ease: "easeOut" as const },
@@ -390,8 +352,6 @@ export const buttonTap = {
   scale: 0.97,
   transition: { duration: 0.1, ease: "easeOut" as const },
 };
-
-// ── Premium shimmer for accent lines ───────────
 
 export const shimmer: Variants = {
   animate: {
@@ -404,15 +364,11 @@ export const shimmer: Variants = {
   },
 };
 
-// ── Counter animation helper ───────────────────
-
 export const counterSpring = {
   type: "spring" as const,
   stiffness: 50,
   damping: 20,
 };
-
-// ── Viewport config for whileInView ────────────
 
 export const viewportConfig = {
   once: true,

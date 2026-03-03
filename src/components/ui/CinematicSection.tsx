@@ -16,18 +16,6 @@ interface CinematicSectionProps {
   intensity?: number;
 }
 
-/**
- * Wraps a section with scroll-interpolated cinematic entrance.
- *
- * How it works:
- *   - Uses useScroll to track when the section enters the viewport
- *   - Maps scrollYProgress [0, 0.25] → opacity [0, 1] and y [offset, 0]
- *   - Values clamp at full opacity for the remainder of scroll range
- *   - Creates a smooth, scroll-speed-responsive entrance
- *
- * Renders a <section> element with the motion wrapper inside,
- * preserving semantic HTML and scroll anchor compatibility.
- */
 export default function CinematicSection({
   children,
   className = "",

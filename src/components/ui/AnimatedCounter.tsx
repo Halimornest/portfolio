@@ -7,13 +7,6 @@ import {
   useInView,
 } from "framer-motion";
 
-/* ============================================
-   ANIMATED COUNTER — Smooth number count-up
-   
-   Counts from 0 to target value when in view.
-   Uses spring physics for organic feel.
-   ============================================ */
-
 interface AnimatedCounterProps {
   value: number;
   suffix?: string;

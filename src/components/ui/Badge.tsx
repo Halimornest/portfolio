@@ -1,9 +1,5 @@
 "use client";
 
-/* ============================================
-   BADGE — Small label component
-   ============================================ */
-
 interface BadgeProps {
   children: React.ReactNode;
   variant?: "default" | "accent" | "outline";

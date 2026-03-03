@@ -31,10 +31,6 @@ export default function CrossfadeBackground() {
   const { scrollYProgress } = useScroll();
   const reduced = useReducedMotion();
 
-  /*
-   * Crossfade timing — each layer has an overlap zone
-   * where it fades in while the previous fades out.
-   */
   const o0 = useTransform(scrollYProgress, [0, 0.15, 0.3], [1, 1, 0]);
   const o1 = useTransform(scrollYProgress, [0.15, 0.28, 0.5, 0.6], [0, 1, 1, 0]);
   const o2 = useTransform(scrollYProgress, [0.45, 0.55, 0.72, 0.82], [0, 1, 1, 0]);

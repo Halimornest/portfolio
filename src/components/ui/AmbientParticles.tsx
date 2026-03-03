@@ -3,22 +3,6 @@
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-/**
- * Ultra-slow ambient particle system.
- *
- * Renders tiny dot-like particles that drift at barely-noticeable speeds,
- * creating atmospheric depth without distraction. Think "dust motes in light."
- *
- * Design decisions:
- *   - 10 particles (minimal count for subtlety)
- *   - 1–2px diameter (barely visible)
- *   - 26–42 second loop durations (glacially slow)
- *   - accent/15 opacity (almost invisible)
- *   - Pure opacity + transform animation (compositor-only, 60fps)
- *
- * Completely hidden when prefers-reduced-motion is enabled.
- */
-
 const particles = [
   { x: 12, y: 8, s: 1.5, d: 28, dl: 0 },
   { x: 85, y: 15, s: 1, d: 35, dl: 4 },

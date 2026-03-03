@@ -52,7 +52,7 @@ export default function DynamicLighting() {
       className="pointer-events-none fixed inset-0 z-3 overflow-hidden"
       aria-hidden="true"
     >
-      {/* Primary glow — accent color, larger */}
+
       <motion.div
         className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{
@@ -65,7 +65,7 @@ export default function DynamicLighting() {
           filter: "blur(60px)",
         }}
       />
-      {/* Secondary glow — purple offset, smaller, softer */}
+
       <motion.div
         className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
         style={{

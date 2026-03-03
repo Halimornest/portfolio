@@ -9,13 +9,6 @@ import {
   pulseGlow,
 } from "@/lib/animations/variants";
 
-/* ============================================
-   FLOATING SHAPES — Subtle ambient background
-   
-   Renders geometric shapes that float gently.
-   Purely decorative, uses pointer-events-none.
-   ============================================ */
-
 interface ShapeConfig {
   id: number;
   variant: "slow" | "medium" | "rotate" | "pulse";

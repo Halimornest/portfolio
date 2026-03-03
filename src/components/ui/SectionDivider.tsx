@@ -3,13 +3,6 @@
 import { motion } from "framer-motion";
 import { lineExpand, viewportConfig } from "@/lib/animations/variants";
 
-/* ============================================
-   SECTION DIVIDER — Animated accent line
-   
-   Expands from center on scroll into view.
-   Subtle gradient glow beneath.
-   ============================================ */
-
 interface SectionDividerProps {
   className?: string;
   variant?: "default" | "accent" | "gradient";
@@ -21,7 +14,7 @@ export default function SectionDivider({
 }: SectionDividerProps) {
   return (
     <div className={`relative ${className}`} aria-hidden="true">
-      {/* Main line */}
+
       <motion.div
         variants={lineExpand}
         initial="hidden"
@@ -39,7 +32,6 @@ export default function SectionDivider({
         }}
       />
 
-      {/* Glow beneath (accent/gradient only) */}
       {variant !== "default" && (
         <motion.div
           variants={lineExpand}

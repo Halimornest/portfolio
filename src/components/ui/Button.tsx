@@ -3,10 +3,6 @@
 import { motion } from "framer-motion";
 import { buttonHover, buttonTap } from "@/lib/animations/variants";
 
-/* ============================================
-   BUTTON — Reusable with micro-interactions
-   ============================================ */
-
 interface ButtonProps {
   children: React.ReactNode;
   variant?: "primary" | "secondary" | "ghost";

@@ -3,15 +3,6 @@
 import { motion, type HTMLMotionProps } from "framer-motion";
 import { viewportConfig } from "@/lib/animations/variants";
 
-/* ============================================
-   SCROLL REVEAL — Wrapper for whileInView
-   
-   Usage:
-   <ScrollReveal>
-     <YourComponent />
-   </ScrollReveal>
-   ============================================ */
-
 interface ScrollRevealProps extends HTMLMotionProps<"div"> {
   children: React.ReactNode;
   className?: string;

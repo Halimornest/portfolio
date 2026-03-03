@@ -3,14 +3,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
-/* ============================================
-   GRADIENT ORB — Large soft radial glow
-   
-   Positioned absolutely within a section.
-   Creates depth and focal points.
-   Parallax-linked for subtle drift on scroll.
-   ============================================ */
-
 interface GradientOrbProps {
   className?: string;
   color?: string;

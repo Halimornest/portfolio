@@ -4,13 +4,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { type ReactNode } from "react";
 
-/* ============================================
-   PAGE TRANSITION — Smooth route transitions
-   
-   Wraps page content with fade + subtle slide.
-   Uses AnimatePresence for exit animations.
-   ============================================ */
-
 interface PageTransitionProps {
   children: ReactNode;
 }

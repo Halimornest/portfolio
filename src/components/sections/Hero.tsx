@@ -16,14 +16,6 @@ import {
 } from "@/lib/animations/variants";
 import { siteConfig } from "@/lib/constants";
 
-/* ============================================
-   HERO SECTION — Premium Layered Design
-   
-   Layout: Left text / Right code visual
-   Layers: Gradient orbs → noise → content
-   Animation: Blur-reveal stagger, parallax depth
-   ============================================ */
-
 export default function Hero() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -31,7 +23,6 @@ export default function Hero() {
     offset: ["start start", "end start"],
   });
 
-  // Subtle parallax for hero content
   const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const imageY = useTransform(scrollYProgress, [0, 1], [0, -30]);
   const opacityFade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
@@ -42,7 +33,7 @@ export default function Hero() {
       id="home"
       className="relative flex min-h-screen items-center overflow-hidden"
     >
-      {/* ── Layer 1: Deep background orbs ── */}
+
       <div className="absolute inset-0 z-0 overflow-hidden">
         <GradientOrb
           className="-left-50 top-[10%]"
@@ -70,7 +61,6 @@ export default function Hero() {
         />
       </div>
 
-      {/* ── Layer 2: Grid pattern subtle overlay ── */}
       <div
         className="absolute inset-0 z-1 opacity-[0.015]"
         aria-hidden="true"
@@ -81,7 +71,6 @@ export default function Hero() {
         }}
       />
 
-      {/* ── Layer 3: Radial vignette ── */}
       <div
         className="absolute inset-0 z-2"
         aria-hidden="true"
@@ -91,14 +80,12 @@ export default function Hero() {
         }}
       />
 
-      {/* ── Layer 4: Bottom divider gradient ── */}
       <div className="absolute bottom-0 left-0 right-0 z-3 h-32 bg-linear-to-t from-bg-primary to-transparent" />
 
-      {/* ── Content Layer ── */}
       <motion.div style={{ opacity: opacityFade }} className="relative z-10 w-full">
         <Container>
           <div className="grid min-h-[85vh] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-            {/* ── Left: Text Content ── */}
+
             <motion.div
               style={{ y: textY }}
               className="flex flex-col gap-7"
@@ -109,7 +96,7 @@ export default function Hero() {
                 animate="visible"
                 className="flex flex-col gap-7"
               >
-                {/* Status badge — animated entrance */}
+
                 <motion.div variants={fadeInUp}>
                   <Badge variant="accent">
                     <span className="relative mr-2 flex h-2 w-2">
@@ -120,7 +107,6 @@ export default function Hero() {
                   </Badge>
                 </motion.div>
 
-                {/* Premium headline with text reveal */}
                 <motion.div variants={heroHeadline}>
                   <CharReveal
                     as="h1"
@@ -145,7 +131,6 @@ export default function Hero() {
                   </motion.div>
                 </motion.div>
 
-                {/* Subtext with blur reveal */}
                 <motion.p
                   variants={heroSubtext}
                   className="max-w-lg text-lg leading-relaxed text-text-secondary sm:text-xl sm:leading-relaxed"
@@ -153,13 +138,11 @@ export default function Hero() {
                   Process Engineering graduate transitioning into Fullstack Web Development — bringing structured thinking, problem-solving, and a system-driven approach to building modern web applications.
                 </motion.p>
 
-                {/* Accent line */}
                 <motion.div
                   variants={fadeInUp}
                   className="h-px w-16 bg-linear-to-r from-accent to-transparent"
                 />
 
-                {/* CTA Buttons — Magnetic */}
                 <motion.div
                   variants={fadeInUp}
                   className="flex flex-wrap gap-4 pt-1"
@@ -184,13 +167,9 @@ export default function Hero() {
                     Get in Touch
                   </MagneticButton>
                 </motion.div>
-
-                {/* Animated stats bar */}
-                
               </motion.div>
             </motion.div>
 
-            {/* ── Right: Visual / Code Terminal ── */}
             <motion.div
               variants={heroImage}
               initial="hidden"
@@ -198,7 +177,7 @@ export default function Hero() {
               style={{ y: imageY }}
               className="relative hidden lg:flex items-center justify-center"
             >
-              {/* Outer animated glow */}
+
               <motion.div
                 className="absolute inset-0 rounded-3xl opacity-60"
                 animate={{
@@ -212,14 +191,12 @@ export default function Hero() {
               />
 
               <div className="relative aspect-square w-full max-w-md">
-                {/* Glass border frame */}
                 <div className="absolute inset-0 rounded-3xl bg-linear-to-br from-accent/15 via-transparent to-accent/5 p-px">
                   <div className="h-full w-full rounded-3xl bg-bg-surface/90 backdrop-blur-sm" />
                 </div>
 
-                {/* Inner terminal content */}
                 <div className="absolute inset-4 flex flex-col justify-center rounded-2xl border border-border/60 bg-bg-primary/90 p-8 backdrop-blur-md">
-                  {/* Terminal header */}
+
                   <div className="mb-6 flex items-center justify-between">
                     <div className="flex gap-2">
                       <div className="h-3 w-3 rounded-full bg-red-500/70 transition-colors hover:bg-red-500" />
@@ -231,7 +208,6 @@ export default function Hero() {
                     </span>
                   </div>
 
-                  {/* Code snippet — staggered line reveal */}
                   <motion.div
                     className="space-y-3 font-mono text-sm"
                     variants={{
@@ -273,7 +249,6 @@ export default function Hero() {
                     ))}
                   </motion.div>
 
-                  {/* Blinking cursor */}
                   <div className="mt-5 flex items-center gap-2 font-mono text-sm">
                     <span className="text-accent">{">"}</span>
                     <motion.span
@@ -284,7 +259,6 @@ export default function Hero() {
                   </div>
                 </div>
 
-                {/* Floating accent elements */}
                 <motion.div
                   className="absolute -right-4 top-1/4 h-16 w-16 rounded-xl border border-accent/20 bg-accent/5 backdrop-blur-sm"
                   animate={{ y: [-4, 4, -4], rotate: [0, 3, 0] }}
@@ -295,7 +269,7 @@ export default function Hero() {
                   animate={{ y: [4, -4, 4], rotate: [0, -2, 0] }}
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                 />
-                {/* Small dot accent */}
+
                 <motion.div
                   className="absolute right-8 -bottom-2 h-3 w-3 rounded-full bg-accent/40"
                   animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
@@ -307,7 +281,6 @@ export default function Hero() {
         </Container>
       </motion.div>
 
-      {/* Scroll indicator — refined */}
       <motion.div
         className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
         initial={{ opacity: 0, y: -8 }}

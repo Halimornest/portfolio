@@ -9,14 +9,10 @@ import GradientOrb from "@/components/ui/GradientOrb";
 import { revealUp, viewportConfig } from "@/lib/animations/variants";
 import { siteConfig } from "@/lib/constants";
 
-/* ============================================
-   CONTACT SECTION — Premium CTA with depth
-   ============================================ */
-
 export default function Contact() {
   return (
     <CinematicSection id="contact" className="relative py-28 sm:py-36 overflow-hidden">
-      {/* Background depth */}
+
       <GradientOrb
         className="left-[50%] top-[20%] -translate-x-1/2"
         size={700}
@@ -84,10 +80,7 @@ export default function Contact() {
             >
               Connect on LinkedIn
             </MagneticButton>
-          </motion.div>
-
-          {/* Decorative — bottom accent orb */}
-          
+          </motion.div>  
         </motion.div>
       </Container>
     </CinematicSection>
