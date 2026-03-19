@@ -10,7 +10,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative py-12">
+    <footer className="relative py-10 sm:py-12">
       <SectionDivider variant="gradient" />
 
       <Container>
@@ -22,15 +22,15 @@ export default function Footer() {
             hidden: {},
             visible: { transition: { staggerChildren: 0.08 } },
           }}
-          className="flex flex-col items-center justify-between gap-6 pt-8 sm:flex-row"
+          className="flex flex-col items-center justify-between gap-5 border-t border-border/40 pt-8 sm:flex-row"
         >
           <motion.p variants={revealUp} className="text-sm text-text-muted">
             &copy; {currentYear}{" "}
             <span className="text-text-secondary">{siteConfig.name}</span>.
-            
+            Crafted with Next.js and TypeScript.
           </motion.p>
 
-          <motion.div variants={revealUp} className="flex items-center gap-6">
+          <motion.div variants={revealUp} className="flex items-center gap-5">
             {[
               { label: "GitHub", href: siteConfig.socials.github },
               { label: "LinkedIn", href: siteConfig.socials.linkedin },
@@ -41,15 +41,13 @@ export default function Footer() {
                 href={link.href}
                 target={link.label !== "Email" ? "_blank" : undefined}
                 rel={link.label !== "Email" ? "noopener noreferrer" : undefined}
-                className="text-sm text-text-muted transition-all duration-300 hover:text-accent"
+                className="text-sm text-text-muted transition-all duration-300 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
               >
                 {link.label}
               </a>
             ))}
           </motion.div>
         </motion.div>
-
-        
       </Container>
     </footer>
   );

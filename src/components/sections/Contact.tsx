@@ -6,17 +6,17 @@ import CinematicSection from "@/components/ui/CinematicSection";
 import MagneticButton from "@/components/ui/MagneticButton";
 import SectionDivider from "@/components/ui/SectionDivider";
 import GradientOrb from "@/components/ui/GradientOrb";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { revealUp, viewportConfig } from "@/lib/animations/variants";
 import { siteConfig } from "@/lib/constants";
 
 export default function Contact() {
   return (
-    <CinematicSection id="contact" className="relative py-28 sm:py-36 overflow-hidden">
-
+    <CinematicSection id="contact" className="relative overflow-hidden py-24 sm:py-28 lg:py-32">
       <GradientOrb
-        className="left-[50%] top-[20%] -translate-x-1/2"
-        size={700}
-        blur={140}
+        className="left-[50%] top-[14%] -translate-x-1/2"
+        size={620}
+        blur={120}
         opacity={0.04}
         color="var(--color-accent)"
         parallaxSpeed={0.05}
@@ -33,45 +33,29 @@ export default function Contact() {
             hidden: {},
             visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
           }}
-          className="mx-auto flex max-w-2xl flex-col items-center gap-7 text-center pt-16"
+          className="mx-auto flex max-w-3xl flex-col items-center gap-8 pt-12 text-center lg:pt-14"
         >
-          <motion.p
-            variants={revealUp}
-            className="text-sm font-medium uppercase tracking-[0.2em] text-accent"
-          >
-            Contact
-          </motion.p>
-
-          <motion.h2
-            variants={revealUp}
-            className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl leading-[1.15]"
-          >
-            Let&apos;s build modern{" "}
-            <span className="bg-linear-to-r from-accent to-[#a78bfa] bg-clip-text text-transparent">
-              web experiences
-            </span>
-            .
-          </motion.h2>
-
-          <motion.div
-            variants={revealUp}
-            className="mx-auto h-px w-16 bg-linear-to-r from-transparent via-accent to-transparent"
+          <SectionHeading
+            align="center"
+            label="Contact"
+            title={
+              <>
+                Let&apos;s create something
+                <span className="block bg-linear-to-r from-accent to-sky-300 bg-clip-text text-transparent">
+                  useful and memorable.
+                </span>
+              </>
+            }
+            description="I am open to freelance collaborations, junior fullstack roles, and product-focused projects where performance and UX matter."
           />
 
-          <motion.p
-            variants={revealUp}
-            className="text-lg leading-relaxed text-text-secondary max-w-lg"
-          >
-            I&apos;m currently open to new opportunities and collaborations. Whether
-            you have a project in mind or just want to connect — I&apos;d love to
-            hear from you.
-          </motion.p>
-
           <motion.div
             variants={revealUp}
-            className="flex flex-wrap justify-center gap-4 pt-4"
+            className="mt-1 flex flex-wrap justify-center gap-3"
           >
-            
+            <MagneticButton variant="primary" size="lg" href={`mailto:${siteConfig.email}`}>
+              Email Me
+            </MagneticButton>
             <MagneticButton
               variant="secondary"
               size="lg"
@@ -80,7 +64,11 @@ export default function Contact() {
             >
               Connect on LinkedIn
             </MagneticButton>
-          </motion.div>  
+          </motion.div>
+
+          <motion.p variants={revealUp} className="text-sm text-text-muted">
+            Based in Indonesia. Available for remote collaboration.
+          </motion.p>
         </motion.div>
       </Container>
     </CinematicSection>

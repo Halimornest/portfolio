@@ -34,6 +34,8 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
+  const closeMenu = () => setMobileOpen(false);
+
   return (
     <motion.header
       variants={navReveal}
@@ -41,11 +43,10 @@ export default function Navbar() {
       animate="visible"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "border-b border-border/50 bg-bg-primary/70 backdrop-blur-2xl shadow-[0_1px_24px_rgba(0,0,0,0.3)]"
+          ? "border-b border-border/60 bg-bg-primary/80 backdrop-blur-xl"
           : "bg-transparent"
       }`}
     >
-
       <div
         className={`absolute bottom-0 left-0 right-0 h-px transition-opacity duration-500 ${
           scrolled ? "opacity-100" : "opacity-0"
@@ -53,16 +54,16 @@ export default function Navbar() {
         style={{
           background:
             "linear-gradient(90deg, transparent, var(--color-accent) 50%, transparent)",
-          opacity: scrolled ? 0.15 : 0,
+          opacity: scrolled ? 0.22 : 0,
         }}
       />
 
       <Container>
-        <nav className="flex h-16 items-center justify-between sm:h-20">
-
+        <nav className="flex h-16 items-center justify-between sm:h-18" aria-label="Main navigation">
           <motion.a
             href="#home"
-            className="group relative text-lg font-bold tracking-tight text-text-primary transition-colors hover:text-accent"
+            onClick={closeMenu}
+            className="group relative text-lg font-semibold tracking-tight text-text-primary transition-colors hover:text-accent"
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -72,24 +73,24 @@ export default function Navbar() {
             <span className="absolute -inset-2 -z-10 rounded-lg bg-accent/0 transition-colors duration-300 group-hover:bg-accent/5" />
           </motion.a>
 
-          <div className="hidden items-center gap-1 sm:flex">
+          <div className="hidden items-center gap-1 md:flex">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
               return (
                 <a
                   key={link.href}
                   href={link.href}
-                  className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-300 ${
+                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 ${
                     isActive
-                      ? "text-text-primary"
-                      : "text-text-secondary hover:text-text-primary hover:bg-bg-surface-light/50"
+                      ? "text-text-primary bg-bg-surface-light/50"
+                      : "text-text-secondary hover:text-text-primary hover:bg-bg-surface-light/40"
                   }`}
                 >
                   {link.label}
                   {isActive && (
                     <motion.span
                       layoutId="nav-indicator"
-                      className="absolute -bottom-px left-2 right-2 h-px bg-accent"
+                      className="absolute -bottom-0.5 left-3 right-3 h-px bg-accent"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -98,18 +99,20 @@ export default function Navbar() {
             })}
             <motion.a
               href="#contact"
-              className="ml-4 inline-flex items-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-all duration-300 hover:bg-accent-hover hover:shadow-[0_0_24px_rgba(108,99,255,0.25)]"
+              className="ml-4 inline-flex items-center rounded-full border border-accent/50 bg-accent px-5 py-2.5 text-sm font-semibold text-slate-900 transition-all duration-300 hover:bg-accent-hover hover:shadow-[0_0_20px_var(--color-accent-glow)]"
               whileHover={buttonHover}
               whileTap={buttonTap}
             >
-              Let&apos;s Talk
+              Let&apos;s Connect
             </motion.a>
           </div>
 
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg text-text-secondary hover:bg-bg-surface-light sm:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border/70 bg-bg-surface/70 text-text-secondary hover:text-text-primary md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             <svg
               className="h-5 w-5"
@@ -139,20 +142,21 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-border/50 bg-bg-primary/95 backdrop-blur-2xl sm:hidden"
+            className="overflow-hidden border-t border-border/60 bg-bg-primary/95 backdrop-blur-2xl md:hidden"
           >
             <Container>
-              <div className="flex flex-col gap-1 py-4">
+              <div className="flex flex-col gap-2 py-4">
                 {navLinks.map((link, i) => (
                   <motion.a
                     key={link.href}
                     href={link.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="rounded-lg px-4 py-3 text-sm font-medium text-text-secondary transition-colors hover:bg-bg-surface-light hover:text-text-primary"
+                    onClick={closeMenu}
+                    className="rounded-xl px-4 py-3 text-sm font-medium text-text-secondary transition-colors hover:bg-bg-surface-light hover:text-text-primary"
                     variants={fadeInUp}
                     initial="hidden"
                     animate="visible"
@@ -161,6 +165,18 @@ export default function Navbar() {
                     {link.label}
                   </motion.a>
                 ))}
+
+                <motion.a
+                  href="#contact"
+                  onClick={closeMenu}
+                  className="mt-2 inline-flex items-center justify-center rounded-xl border border-accent/50 bg-accent px-4 py-3 text-sm font-semibold text-slate-900"
+                  variants={fadeInUp}
+                  initial="hidden"
+                  animate="visible"
+                  transition={{ delay: 0.2 }}
+                >
+                  Let&apos;s Connect
+                </motion.a>
               </div>
             </Container>
           </motion.div>

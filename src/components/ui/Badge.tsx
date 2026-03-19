@@ -7,9 +7,9 @@ interface BadgeProps {
 }
 
 const variants = {
-  default: "bg-bg-surface-light text-text-secondary",
-  accent: "bg-accent-muted text-accent",
-  outline: "border border-border text-text-secondary",
+  default: "bg-bg-surface-light/80 text-text-secondary",
+  accent: "border border-accent/25 bg-accent-muted text-accent",
+  outline: "border border-border/80 bg-bg-surface/40 text-text-secondary",
 };
 
 export default function Badge({
@@ -19,7 +19,7 @@ export default function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium tracking-wide ${variants[variant]} ${className}`}
+      className={`inline-flex items-center rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] ${variants[variant]} ${className}`}
     >
       {children}
     </span>

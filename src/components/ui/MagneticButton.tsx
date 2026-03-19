@@ -17,17 +17,17 @@ interface MagneticButtonProps {
 
 const variantStyles = {
   primary:
-    "bg-accent text-white shadow-[0_0_32px_rgba(108,99,255,0.2)] hover:shadow-[0_0_48px_rgba(108,99,255,0.35)] hover:bg-accent-hover",
+    "border border-accent/50 bg-accent text-slate-900 shadow-[0_0_26px_var(--color-accent-glow)] hover:bg-accent-hover hover:shadow-[0_0_38px_var(--color-accent-glow)] focus-visible:ring-2 focus-visible:ring-accent/60",
   secondary:
-    "bg-transparent text-text-primary border border-border hover:border-accent/50 hover:text-accent hover:shadow-[0_0_24px_rgba(108,99,255,0.08)]",
+    "border border-border bg-bg-surface/55 text-text-primary hover:border-accent/50 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/60",
   ghost:
-    "bg-transparent text-text-secondary hover:text-text-primary hover:bg-bg-surface-light",
+    "bg-transparent text-text-secondary hover:bg-bg-surface-light/70 hover:text-text-primary focus-visible:ring-2 focus-visible:ring-accent/60",
 };
 
 const sizeStyles = {
   sm: "px-4 py-2 text-sm",
   md: "px-6 py-3 text-base",
-  lg: "px-8 py-4 text-lg",
+  lg: "px-7 py-3.5 text-base sm:px-8 sm:py-4 sm:text-lg",
 };
 
 export default function MagneticButton({
@@ -58,7 +58,7 @@ export default function MagneticButton({
   };
 
   const baseStyles =
-    "relative inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-300 cursor-pointer overflow-hidden";
+    "relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-xl font-semibold transition-all duration-300 cursor-pointer focus-visible:outline-none";
 
   const combinedClassName = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
 

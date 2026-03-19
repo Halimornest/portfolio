@@ -8,34 +8,34 @@ import SectionDivider from "@/components/ui/SectionDivider";
 import GradientOrb from "@/components/ui/GradientOrb";
 import Parallax from "@/components/ui/Parallax";
 import TiltCard from "@/components/ui/TiltCard";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { fadeInUp, revealUp, viewportConfig } from "@/lib/animations/variants";
 
 const skills = [
-  { label: "React / Next.js", icon: "⚛", level: "" },
-  { label: "TypeScript", icon: "TS", level: "" },
-  { label: "Node.js", icon: "⬢", level: "" },
-  { label: "JavaScript", icon: "JS", level: "" },
-  { label: "Tailwind CSS", icon: "🎨", level: "" },
-  { label: "System Design", icon: "◈", level: "" },
+  { label: "React / Next.js", icon: "FE", level: "Frontend" },
+  { label: "TypeScript", icon: "TS", level: "Language" },
+  { label: "Node.js", icon: "BE", level: "Backend" },
+  { label: "JavaScript", icon: "JS", level: "Language" },
+  { label: "Tailwind CSS", icon: "UI", level: "Styling" },
+  { label: "System Design", icon: "SD", level: "Architecture" },
 ];
 
 export default function About() {
   return (
-    <CinematicSection id="about" className="relative py-28 sm:py-36 overflow-hidden">
-
+    <CinematicSection id="about" className="relative overflow-hidden py-24 sm:py-28 lg:py-32">
       <GradientOrb
-        className="-right-50 top-[20%]"
-        size={500}
-        blur={120}
+        className="-right-40 top-[18%]"
+        size={440}
+        blur={110}
         opacity={0.03}
         color="var(--color-accent)"
-        parallaxSpeed={0.12}
+        parallaxSpeed={0.1}
       />
 
       <SectionDivider variant="gradient" />
 
       <Container className="relative z-10">
-        <div className="grid gap-16 lg:grid-cols-[1.2fr_1fr] lg:gap-20 pt-16">
+        <div className="grid gap-12 pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pt-14">
 
           <motion.div
             initial="hidden"
@@ -47,59 +47,43 @@ export default function About() {
             }}
             className="flex flex-col gap-6"
           >
-            <motion.p
-              variants={revealUp}
-              className="text-sm font-medium uppercase tracking-[0.2em] text-accent"
-            >
-              About
-            </motion.p>
-
-            <motion.h2
-              variants={revealUp}
-              className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-[2.75rem] leading-[1.15]"
-            >
-              From optimizing processes
-              <br />
-              to{" "}
-              <span className="bg-linear-to-r from-accent to-[#a78bfa] bg-clip-text text-transparent">
-                building products
-              </span>
-              .
-            </motion.h2>
-
-            <motion.div
-              variants={revealUp}
-              className="h-px w-12 bg-linear-to-r from-accent to-transparent"
+            <SectionHeading
+              label="About"
+              title={
+                <>
+                  Engineering discipline,
+                  <span className="block bg-linear-to-r from-accent to-sky-300 bg-clip-text text-transparent">
+                    product-focused execution.
+                  </span>
+                </>
+              }
+              description="I translate structured thinking into web products that are maintainable, scalable, and easy to use."
             />
 
-            <motion.p
-              variants={revealUp}
-              className="text-lg leading-relaxed text-text-secondary max-w-xl"
-            >
-             With a background in Process Engineering, I approach web development with structured thinking, optimization, and a systems-oriented mindset.
+            <motion.p variants={revealUp} className="max-w-xl text-base leading-relaxed text-text-muted">
+              With a background in Process Engineering, I naturally think in systems and optimization loops. In web development, that helps me ship features with better architecture, cleaner flows, and measurable outcomes.
             </motion.p>
 
-            <motion.p
-              variants={revealUp}
-              className="text-base leading-relaxed text-text-muted max-w-xl"
-            >
-              Currently growing as a Junior Fullstack Developer, I focus on building real-world applications while continuously improving my understanding of modern architecture, performance, and clean code principles.
+            <motion.p variants={revealUp} className="max-w-xl text-base leading-relaxed text-text-muted">
+              I currently focus on fullstack projects using React, Next.js, and Node.js while continuously improving performance, accessibility, and code quality.
             </motion.p>
           </motion.div>
 
-          <Parallax speed={0.06} className="pt-4">
-            <StaggerReveal className="grid grid-cols-2 gap-3" staggerDelay={0.06}>
+          <Parallax speed={0.05} className="pt-2">
+            <StaggerReveal className="grid grid-cols-1 gap-3 sm:grid-cols-2" staggerDelay={0.06}>
               {skills.map((skill) => (
                 <motion.div key={skill.label} variants={fadeInUp}>
                   <TiltCard tiltStrength={4} className="group">
-                    <div className="rounded-xl border border-border/60 bg-bg-surface/80 p-5 backdrop-blur-sm transition-all duration-300 hover:border-accent/30 hover:bg-bg-elevated hover:shadow-[0_0_30px_rgba(108,99,255,0.06)]">
+                    <div className="rounded-2xl border border-border/70 bg-bg-surface/70 p-5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:bg-bg-elevated/90">
                       <div className="mb-3 flex items-center justify-between">
-                        <span className="text-lg not-italic">{skill.icon}</span>
-                        <span className="text-[10px] font-medium uppercase tracking-widest text-text-muted group-hover:text-accent transition-colors">
+                        <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-bg-primary/70 px-2 font-mono text-xs text-accent">
+                          {skill.icon}
+                        </span>
+                        <span className="text-[10px] font-semibold uppercase tracking-widest text-text-muted transition-colors group-hover:text-accent">
                           {skill.level}
                         </span>
                       </div>
-                      <p className="text-sm font-medium text-text-primary group-hover:text-accent transition-colors">
+                      <p className="text-sm font-medium text-text-primary transition-colors group-hover:text-accent">
                         {skill.label}
                       </p>
                     </div>

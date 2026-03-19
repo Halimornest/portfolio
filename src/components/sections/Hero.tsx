@@ -31,33 +31,24 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden"
+      className="relative flex min-h-svh items-center overflow-hidden pt-20"
     >
-
       <div className="absolute inset-0 z-0 overflow-hidden">
         <GradientOrb
-          className="-left-50 top-[10%]"
-          size={800}
-          blur={150}
-          opacity={0.04}
-          color="var(--color-accent)"
-          parallaxSpeed={0.15}
-        />
-        <GradientOrb
-          className="-right-37.5 top-[40%]"
-          size={600}
+          className="-left-45 top-[12%]"
+          size={640}
           blur={130}
-          opacity={0.03}
-          color="#4338CA"
-          parallaxSpeed={-0.1}
+          opacity={0.06}
+          color="var(--color-accent)"
+          parallaxSpeed={0.12}
         />
         <GradientOrb
-          className="left-[30%] -bottom-25"
+          className="-right-24 top-[52%]"
           size={500}
-          blur={100}
-          opacity={0.02}
-          color="#7C3AED"
-          parallaxSpeed={0.08}
+          blur={110}
+          opacity={0.05}
+          color="#3B82F6"
+          parallaxSpeed={-0.08}
         />
       </div>
 
@@ -67,38 +58,27 @@ export default function Hero() {
         style={{
           backgroundImage: `linear-gradient(var(--color-border) 1px, transparent 1px),
                            linear-gradient(90deg, var(--color-border) 1px, transparent 1px)`,
-          backgroundSize: "64px 64px",
+          backgroundSize: "70px 70px",
         }}
       />
 
-      <div
-        className="absolute inset-0 z-2"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 40%, transparent 30%, var(--color-bg-primary) 100%)",
-        }}
-      />
-
-      <div className="absolute bottom-0 left-0 right-0 z-3 h-32 bg-linear-to-t from-bg-primary to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 z-3 h-28 bg-linear-to-t from-bg-primary to-transparent" />
 
       <motion.div style={{ opacity: opacityFade }} className="relative z-10 w-full">
         <Container>
-          <div className="grid min-h-[85vh] items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-
+          <div className="grid min-h-[82vh] items-center gap-14 py-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-18">
             <motion.div
               style={{ y: textY }}
-              className="flex flex-col gap-7"
+              className="flex flex-col gap-8"
             >
               <motion.div
                 variants={staggerContainer}
                 initial="hidden"
                 animate="visible"
-                className="flex flex-col gap-7"
+                className="flex flex-col gap-8"
               >
-
                 <motion.div variants={fadeInUp}>
-                  <Badge variant="accent">
+                  <Badge variant="accent" className="px-4 py-1.5 text-[11px] font-semibold tracking-[0.16em]">
                     <span className="relative mr-2 flex h-2 w-2">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
@@ -110,42 +90,42 @@ export default function Hero() {
                 <motion.div variants={heroHeadline}>
                   <CharReveal
                     as="h1"
-                    className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem] xl:text-6xl"
+                    className="text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-[3.4rem] xl:text-[4rem]"
                     speed="normal"
                     animate
                     delay={0.3}
                   >
-                    Engineering mindset.
+                    Clean products.
                   </CharReveal>
                   <motion.div
                     initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
                     animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                     transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.7 }}
                   >
-                    <span className="block text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
-                      <span className="bg-linear-to-r from-accent via-accent-hover to-[#a78bfa] bg-clip-text text-transparent">
-                        Fullstack
+                    <span className="block text-4xl font-semibold leading-[1.02] tracking-tight sm:text-5xl lg:text-[3.4rem] xl:text-[4rem]">
+                      <span className="bg-linear-to-r from-accent to-[#7dd3fc] bg-clip-text text-transparent">
+                        Better interfaces
                       </span>{" "}
-                      Journey.
+                      for real users.
                     </span>
                   </motion.div>
                 </motion.div>
 
                 <motion.p
                   variants={heroSubtext}
-                  className="max-w-lg text-lg leading-relaxed text-text-secondary sm:text-xl sm:leading-relaxed"
+                  className="max-w-xl text-lg leading-relaxed text-text-secondary sm:text-xl"
                 >
-                  Process Engineering graduate transitioning into Fullstack Web Development — bringing structured thinking, problem-solving, and a system-driven approach to building modern web applications.
+                  I am {siteConfig.name}, a fullstack developer with an engineering background. I build fast, clear, and maintainable web experiences with modern tooling and product-first thinking.
                 </motion.p>
 
                 <motion.div
                   variants={fadeInUp}
-                  className="h-px w-16 bg-linear-to-r from-accent to-transparent"
+                  className="h-px w-20 bg-linear-to-r from-accent to-transparent"
                 />
 
                 <motion.div
                   variants={fadeInUp}
-                  className="flex flex-wrap gap-4 pt-1"
+                  className="flex flex-wrap gap-3 pt-1"
                 >
                   <MagneticButton variant="primary" size="lg" href="#projects">
                     View My Work
@@ -167,6 +147,25 @@ export default function Hero() {
                     Get in Touch
                   </MagneticButton>
                 </motion.div>
+
+                <motion.div
+                  variants={fadeInUp}
+                  className="grid max-w-xl grid-cols-3 gap-3 pt-2"
+                >
+                  {[
+                    { value: "5+", label: "Projects built" },
+                    { value: "98%", label: "Lighthouse target" },
+                    { value: "24h", label: "Iteration cycle" },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-xl border border-border/70 bg-bg-surface/55 px-4 py-3"
+                    >
+                      <p className="text-lg font-semibold text-text-primary">{item.value}</p>
+                      <p className="text-xs text-text-muted">{item.label}</p>
+                    </div>
+                  ))}
+                </motion.div>
               </motion.div>
             </motion.div>
 
@@ -175,45 +174,28 @@ export default function Hero() {
               initial="hidden"
               animate="visible"
               style={{ y: imageY }}
-              className="relative hidden lg:flex items-center justify-center"
+              className="relative hidden md:flex items-center justify-center"
             >
-
-              <motion.div
-                className="absolute inset-0 rounded-3xl opacity-60"
-                animate={{
-                  boxShadow: [
-                    "0 0 60px rgba(108,99,255,0.05)",
-                    "0 0 100px rgba(108,99,255,0.1)",
-                    "0 0 60px rgba(108,99,255,0.05)",
-                  ],
-                }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              />
-
-              <div className="relative aspect-square w-full max-w-md">
-                <div className="absolute inset-0 rounded-3xl bg-linear-to-br from-accent/15 via-transparent to-accent/5 p-px">
-                  <div className="h-full w-full rounded-3xl bg-bg-surface/90 backdrop-blur-sm" />
-                </div>
-
-                <div className="absolute inset-4 flex flex-col justify-center rounded-2xl border border-border/60 bg-bg-primary/90 p-8 backdrop-blur-md">
-
-                  <div className="mb-6 flex items-center justify-between">
+              <div className="relative w-full max-w-md">
+                <div className="rounded-3xl border border-border/70 bg-bg-surface/70 p-5 shadow-[0_20px_70px_rgba(2,6,23,0.6)] backdrop-blur-md">
+                  <div className="rounded-2xl border border-border/60 bg-bg-primary/85 p-6">
+                    <div className="mb-5 flex items-center justify-between">
                     <div className="flex gap-2">
                       <div className="h-3 w-3 rounded-full bg-red-500/70 transition-colors hover:bg-red-500" />
                       <div className="h-3 w-3 rounded-full bg-yellow-500/70 transition-colors hover:bg-yellow-500" />
                       <div className="h-3 w-3 rounded-full bg-green-500/70 transition-colors hover:bg-green-500" />
                     </div>
                     <span className="text-[10px] font-mono text-text-muted tracking-wider uppercase">
-                      terminal
+                      profile.ts
                     </span>
                   </div>
 
                   <motion.div
-                    className="space-y-3 font-mono text-sm"
+                    className="space-y-2.5 font-mono text-sm"
                     variants={{
                       hidden: {},
                       visible: {
-                        transition: { staggerChildren: 0.08, delayChildren: 0.8 },
+                        transition: { staggerChildren: 0.07, delayChildren: 0.7 },
                       },
                     }}
                     initial="hidden"
@@ -222,10 +204,9 @@ export default function Hero() {
                     {[
                       { indent: 0, content: <><span className="text-accent">const</span> <span className="text-text-primary">developer</span> <span className="text-text-muted">=</span> {"{"}</> },
                       { indent: 1, content: <>name: <span className="text-success">&quot;{siteConfig.name}&quot;</span>,</> },
-                      { indent: 1, content: <>background: <span className="text-success">&quot;Process Engineering&quot;</span>,</> },
-                      { indent: 1, content: <>role: <span className="text-success">&quot;Junior Fullstack Developer&quot;</span>,</> },
-                      { indent: 1, content: <>stack: <span className="text-warning">[</span><span className="text-success">&quot;Next.js&quot;</span>, <span className="text-success">&quot;TypeScript&quot;</span>, <span className="text-success">&quot;Node.js&quot;</span>, <span className="text-success">&quot;React&quot;</span>, <span className="text-success">&quot;Tailwind&quot;</span><span className="text-warning">]</span>,</> },
-                      { indent: 1, content: <>focus: <span className="text-success">&quot;Learning fast. Building real projects. Writing clean code.&quot;</span>,</> },
+                      { indent: 1, content: <>role: <span className="text-success">&quot;Fullstack Developer&quot;</span>,</> },
+                      { indent: 1, content: <>stack: <span className="text-warning">[</span><span className="text-success">&quot;Next.js&quot;</span>, <span className="text-success">&quot;TypeScript&quot;</span>, <span className="text-success">&quot;Node.js&quot;</span><span className="text-warning">]</span>,</> },
+                      { indent: 1, content: <>focus: <span className="text-success">&quot;Performance, UX, clean architecture&quot;</span>,</> },
                       { indent: 0, content: <><span className="text-text-muted">{"}"}</span></> },
                     ].map((line, i) => (
                       <motion.p
@@ -238,7 +219,7 @@ export default function Hero() {
                             opacity: 1,
                             x: 0,
                             transition: {
-                              duration: 0.4,
+                              duration: 0.35,
                               ease: [0.22, 1, 0.36, 1],
                             },
                           },
@@ -249,7 +230,7 @@ export default function Hero() {
                     ))}
                   </motion.div>
 
-                  <div className="mt-5 flex items-center gap-2 font-mono text-sm">
+                  <div className="mt-4 flex items-center gap-2 font-mono text-sm">
                     <span className="text-accent">{">"}</span>
                     <motion.span
                       className="inline-block h-4 w-0.5 bg-accent"
@@ -258,23 +239,7 @@ export default function Hero() {
                     />
                   </div>
                 </div>
-
-                <motion.div
-                  className="absolute -right-4 top-1/4 h-16 w-16 rounded-xl border border-accent/20 bg-accent/5 backdrop-blur-sm"
-                  animate={{ y: [-4, 4, -4], rotate: [0, 3, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                />
-                <motion.div
-                  className="absolute -left-4 bottom-1/4 h-12 w-12 rounded-lg border border-border bg-bg-surface-light/50 backdrop-blur-sm"
-                  animate={{ y: [4, -4, 4], rotate: [0, -2, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                />
-
-                <motion.div
-                  className="absolute right-8 -bottom-2 h-3 w-3 rounded-full bg-accent/40"
-                  animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                />
+              </div>
               </div>
             </motion.div>
           </div>
@@ -282,7 +247,7 @@ export default function Hero() {
       </motion.div>
 
       <motion.div
-        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 hidden sm:block"
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 2, duration: 0.8 }}
